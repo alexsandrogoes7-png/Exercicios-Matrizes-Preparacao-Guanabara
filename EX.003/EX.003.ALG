@@ -2,70 +2,62 @@ algoritmo "EX.003"
 var
    m:vetor[1..3,1..3]de inteiro
    l,c:inteiro
+   chave:logico
    n:inteiro
    resp:inteiro
-   chave:logico
-
-
-
-   procedimento teste1()
-   inicio
-     repita
-        escreva("Digite um numero de 1 a 9: ")
-         leia(resp)
-
-         para l<-1 ate 3 faca
-            para c<-1 ate 3 faca
-
-                se(m[l,c]=0)entao
-                    escreval("JOGADA INVALIDA!!")
-                    resp<-0
-                    chave<-falso
-
-                senao
-                    se(resp=m[l,c])ou(m[l,c]=0)entao
-                        m[l,c]<-0
-                        escreva("   X")
-                    senao
-                        escreva(m[l,c]:4)
-                    fimse
-                    chave<-verdadeiro
-                 fimse
-            fimpara
-            escreval()
-         fimpara
-      ate chave=verdadeiro
-   fimprocedimento
-
+   cont:inteiro
 inicio
-   chave<-falso
-   n<-0
-   resp<-0
+   n<-1
+   cont<-0
 
 
-   escreval("===================================")
    para l<-1 ate 3 faca
       para c<-1 ate 3 faca
-          n<-n+1
           m[l,c]<-n
-          escreva(m[l,c]:4)
+          n<-n+1
       fimpara
-      escreval()
    fimpara
 
 
 
+   para l<-1 ate 3 faca
+      para c<-1 ate 3 faca
+           escreva(m[l,c]:4)
+      fimpara
+      escreval()
+   fimpara
+   
+   
+   escreval("===========================================")
+repita
+   chave<-falso
+   escreva("Digite um numero: ")
+   leia(resp)
 
-  escreval("===================================")
-  teste1()
 
-
-
-  teste1()
-
-
-
-  teste1()
-
-
+   para l<-1 ate 3 faca
+      para c<-1 ate 3 faca
+         se(resp=m[l,c])entao
+            chave<-verdadeiro
+            m[l,c]<-0
+         fimse
+      fimpara
+   fimpara
+   
+   se(chave=verdadeiro)entao
+      para l<-1 ate 3 faca
+        para c<-1 ate 3 faca
+          se(0=m[l,c])entao
+             escreva("   X")
+          senao
+             escreva(m[l,c]:4)
+          fimse
+      fimpara
+      escreval()
+   fimpara
+   senao
+      escrevaL("JOGADA INVALIDA!!")
+   fimse
+   cont<-cont+1
+ate cont=9
 fimalgoritmo
