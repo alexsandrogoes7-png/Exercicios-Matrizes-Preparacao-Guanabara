@@ -1,84 +1,87 @@
-algoritmo "EX.004"
+algoritmo "ex.004"
 var
-   simb:caractere
-   m:vetor[1..3,1..3]de inteiro
-   l,c:inteiro
-   n:inteiro
-   resp:inteiro
-   cont:inteiro
-   chave:logico
+   m: vetor[1..3,1..3] de caractere
+   l,c,cont:inteiro
+   simb:caracter
+   number:inteiro
+   a1:logico
 inicio
-   simb<-"X"
-   n<-0
    cont<-0
-   chave<-falso
-
-   
+   simb<-"X"
+   a1<-falso
    para l<-1 ate 3 faca
-      para c<-1 ate 3 faca
-          n<-n+1
-          m[l,c]<-n
-          escreva(m[l,c]:4)
+       para c<-1 ate 3 faca
+             cont<-cont+1
+             m[l,c] <- numpcarac(cont)
+       fimpara
+   fimpara
+   
+   para l <- 1 ate 3 faca
+      para c <- 1 ate 3 faca
+         escreva(m[l,c]:4)
       fimpara
       escreval()
    fimpara
+
+
+   cont<-0
    
-   
-   escreval("===========================================")
+   escreval()
+
    
    
    repita
-      escreva("Digite um numero: ")
-      leia(resp)
-          chave<-falso
+      a1 <- falso
 
 
-       para l<-1 ate 3 faca
-          para c<-1 ate 3 faca
-              se(m[l,c]=resp)entao
-                 m[l,c]<-0
-                 chave<-verdadeiro
-              fimse
-          fimpara
-       fimpara
+               escreva("Digite um numero: ")
+               leia(number)
+               escreval("==========================")
+               escreval()
 
+               
+               
+             para l<-1 ate 3 faca
+                  para c<-1 ate 3 faca
+                       se(numpcarac(number)=m[l,c])entao
+                          m[l,c]<-simb
+                          a1<-verdadeiro
+                       fimse
+                 fimpara
+             fimpara
+   
+   
+   
+             para l<-1 ate 3 faca
+                  para c<-1 ate 3 faca
+                          escreva(m[l,c]:4)
+                 fimpara
+                 escreval()
+             fimpara
 
-
-
-           se(chave=verdadeiro)entao
-             se(simb="X")entao
-             
-                         para l<-1 ate 3 faca
-                            para c<-1 ate 3 faca
-                              se(m[l,c]=0)entao
-                                  escreva("   ",simb)
-                              senao
-                                  escreva(m[l,c]:4)
-                              fimse
-                            fimpara
-                            escreval()
-                         fimpara
-                         
+   
+   
+       escreval()
+   
+       se(a1=verdadeiro)entao
+           se(simb="X")entao
               simb<-"O"
-             senao
-                          para l<-1 ate 3 faca
-                            para c<-1 ate 3 faca
-                              se(m[l,c]=0)entao
-                                  escreva("   ",simb)
-                              senao
-                                  escreva(m[l,c]:4)
-                              fimse
-                            fimpara
-                            escreval()
-                         fimpara
-              simb<-"X"
-             fimse
            senao
-              escreval("Jogada Invalida")
+              simb<-"X"
            fimse
-           
-           
-           
-      cont<-cont+1
+
+       fimse
+
+
+
+   
+       se(a1=verdadeiro)entao
+          cont<-cont+1
+       senao
+          escreval("Jogada Invalida!!")
+          escreval("==========================")
+       fimse
+
    ate cont=6
+
 fimalgoritmo
