@@ -60,8 +60,45 @@ inicio
              fimpara
 
 
+       se(a1=verdadeiro)entao
+          cont<-cont+1
+       senao
+          escreval("Jogada Invalida!!")
+          escreval("==========================")
+       fimse
+
+
+
+
+         para l<-1 ate 3 faca
+            se(m[l,1]=simb)e(m[l,2]=simb)e(m[l,3]=simb)entao
+               escreva("Vencedor ",simb)
+               cont<-9
+            fimse
+         fimpara
+
+
+         para c<-1 ate 3 faca
+             se(m[1,c]=simb)e(m[2,c]=simb)e(m[3,c]=simb)entao
+                escreva("Vencedor ",simb)
+                cont<-9
+             fimse
+         fimpara
 
        escreval()
+
+
+       se(m[1,1]=simb)e(m[2,2]=simb)e(m[3,3]=simb)entao
+          escreva("Vencedor ",simb)
+          cont<-9
+       fimse
+
+
+       se(m[1,3]=simb)e(m[2,2]=simb)e(m[3,1]=simb)entao
+          escreva("Vencedor ",simb)
+          cont<-9
+       fimse
+
 
        se(a1=verdadeiro)entao
            se(simb="X")entao
@@ -72,20 +109,12 @@ inicio
 
        fimse
 
-      para l <- 1 ate 3 faca
-           se (m[l,1] = m[l,2]) e (m[l,2] = m[l,3]) entao
-              escreval("Tem vencedor!")
-              fimse
-      fimpara
 
 
-       se(a1=verdadeiro)entao
-          cont<-cont+1
-       senao
-          escreval("Jogada Invalida!!")
-          escreval("==========================")
-       fimse
 
-   ate cont=6
+
+
+
+   ate cont=9
 
 fimalgoritmo
